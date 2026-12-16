@@ -16,6 +16,8 @@ import com.pedropathing.revhub.drivetrains.Mecanum;
 import com.pedropathing.revhub.localizers.PinpointLocalizer;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+
 public class Constants {
 
     public static MecanumConfig drivetrainConfig = new MecanumConfig(
@@ -27,19 +29,25 @@ public class Constants {
 
                 c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
                 c.backLeftDirection.set(DcMotorSimple.Direction.REVERSE);
-                c.frontRightDirection.set(DcMotorSimple.Direction.REVERSE);
+                c.frontRightDirection.set(DcMotorSimple.Direction.FORWARD);
                 c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);
 
-                c.manualBrakeMode.set(true);
+                /*c.frontLeftDirection.set(DcMotorSimple.Direction.REVERSE);
+                c.backLeftDirection.set(DcMotorSimple.Direction.FORWARD);
+                c.frontRightDirection.set(DcMotorSimple.Direction.REVERSE);
+                c.backRightDirection.set(DcMotorSimple.Direction.FORWARD);*/
+
+                //c.manualBrakeMode.set(true);
             }
     );
 
     public static PinpointConfig localizerConfig = new PinpointConfig(
             c -> {
                 c.name.set("pinpoint");
+                c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
 
-                c.xPodOffset.set(5.2402);
-                c.yPodOffset.set(-1.7205);
+                c.xPodOffset.set(1.0118685744878815);
+                c.yPodOffset.set(-4.243633540596549);
 
                 //forwardPodY = 133.1 mm
                 //strafePodX = -43.7 mm
@@ -52,8 +60,10 @@ public class Constants {
                 );
 
                 c.yPodDirection.set(
-                        GoBildaPinpointDriver.EncoderDirection.FORWARD
+                        GoBildaPinpointDriver.EncoderDirection.REVERSED
                 );
+                c.globalDistanceUnit.set(DistanceUnit.INCH);
+                c.offsetUnits.set(DistanceUnit.INCH);
             }
     );
 
